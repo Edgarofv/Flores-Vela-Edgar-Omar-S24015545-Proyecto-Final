@@ -13,13 +13,13 @@ public class ProyectoFinal {
 
         do {
             System.out.println("\nSISTEMA DE GESTION DE TRABAJADORES");
-            System.out.println("==============================================");
+            System.out.println("_____________________________________________");
             System.out.println("1. Alta de trabajadores");
             System.out.println("2. Consultas generales");
             System.out.println("3. Consultas por clave");
             System.out.println("4. Consultas por nombre");
             System.out.println("5. Salir");
-            System.out.println("==============================================");
+            System.out.println("_____________________________________________");
             System.out.print("Seleccione una opcion: ");
             opcion = sc.nextInt();
 
@@ -49,23 +49,55 @@ public class ProyectoFinal {
 
     public static void altaTrabajadores(Scanner sc) {
         if (contadorTrabajadores >= 3) {
-            System.out.println("Se excedio el maximo de trabajadores permitidos.");
+            System.out.println("Se excedió el máximo de trabajadores permitidos.");
             return;
         }
 
         System.out.println("\nAlta de trabajadores:");
+        sc.nextLine(); 
         System.out.print("Nombre: ");
-        nombres[contadorTrabajadores] = sc.next();
+        nombres[contadorTrabajadores] = sc.nextLine(); 
 
-        System.out.print("Clave del empleado: ");
-        claves[contadorTrabajadores] = sc.nextInt();
+        int clave;
+        while (true) {
+            System.out.print("Clave del empleado: ");
+            try {
+                clave = sc.nextInt();
+                break; 
+            } catch (java.util.InputMismatchException e) {
+                System.out.println("Entrada inválida. Por favor, ingrese un número entero.");
+                sc.next(); 
+            }
+        }
+        claves[contadorTrabajadores] = clave;
 
-        System.out.print("Sueldo: ");
-        sueldos[contadorTrabajadores] = sc.nextDouble();
+        double sueldo;
+        while (true) {
+            System.out.print("Sueldo: ");
+            try {
+                sueldo = sc.nextDouble();
+                break; 
+            } catch (java.util.InputMismatchException e) {
+                System.out.println("Entrada inválida. Por favor, ingrese un número decimal.");
+                sc.next(); 
+            }
+        }
+        sueldos[contadorTrabajadores] = sueldo;
 
-        System.out.print("Horas trabajadas: ");
-        horasTrabajadas[contadorTrabajadores] = sc.nextInt();
+        int horas;
+        while (true) {
+            System.out.print("Horas trabajadas: ");
+            try {
+                horas = sc.nextInt();
+                break; 
+            } catch (java.util.InputMismatchException e) {
+                System.out.println("Entrada inválida. Por favor, ingrese un número entero.");
+                sc.next(); 
+            }
+        }
+        horasTrabajadas[contadorTrabajadores] = horas;
 
+        sc.nextLine(); 
         contadorTrabajadores++;
         System.out.println("Trabajador registrado exitosamente.");
     }
@@ -117,7 +149,8 @@ public class ProyectoFinal {
         }
 
         System.out.print("\nIngrese el nombre del trabajador: ");
-        String nombreBuscado = sc.next();
+        sc.nextLine(); 
+        String nombreBuscado = sc.nextLine(); 
 
         for (int i = 0; i < contadorTrabajadores; i++) {
             if (nombres[i].equalsIgnoreCase(nombreBuscado)) {
